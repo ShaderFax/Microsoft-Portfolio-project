@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #000000 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Blinking stars */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle, #fff 1.5px, transparent 2px),
+        radial-gradient(circle, #fff 1px, transparent 1.5px),
+        radial-gradient(circle, #fff 2px, transparent 2.5px);
+    background-size: 200px 200px, 300px 300px, 400px 400px;
+    background-position: 0 0, 100px 150px, 200px 50px;
+    animation: blink-stars 2s infinite linear;
+    opacity: 0.7;
+}
+
+@keyframes blink-stars {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Star field background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background: transparent url('https://raw.githubusercontent.com/JulianLaval/canvas-space/master/images/stars.png') repeat;
+    opacity: 0.4;
+}
+
+/* Centered nav bar */
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0 16px 0;
+    background: rgba(20, 30, 50, 0.7);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: rgb(0, 0, 165);
+}
+
+/* Add some space below nav for content */
+main {
+    margin-top: 80px;
+}
+
+article {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(30, 40, 60, 0.8);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 775px) {
+    nav {
+        display: none;
+    }
+
+    article {
+        padding: 48px;
+    }
+}
